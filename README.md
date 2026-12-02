@@ -116,6 +116,10 @@ snapshot in the code and must not be presented as current invoices.
 
 ## Task distribution
 
+GitHub Actions runs source checks on pushes and pull requests. The separate
+**Build and Harbor mock smoke** workflow can be dispatched manually for a task;
+it needs no model API key and uploads the resulting build/test evidence.
+
 | Benchmark | Tasks |
 |---|---:|
 | AutomationBench | 4 |

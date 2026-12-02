@@ -1,0 +1,29 @@
+name: Build and Harbor mock smoke
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Task ID from sources/tasks.lock.json
+        required: true
+        default: automationbench/finance-invoice_email_extract
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      TASK_ID: ${{ inputs.task }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: make setup PYTHON=python
+      - run: .venv/bin/python scripts/reproduce.py prepare
+      - run: .venv/bin/python scripts/reproduce.py build --task "$TASK_ID"
+      - run: .venv/bin/python scripts/reproduce.py run --mock --task "$TASK_ID" --output results/ci-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mock-smoke-results
+          path: results/
