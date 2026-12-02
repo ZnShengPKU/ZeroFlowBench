@@ -1,0 +1,4 @@
+FROM flowbench:dev
+USER root
+RUN pip install --no-cache-dir pandas==2.3.3 numpy==2.3.4 openpyxl==3.1.5 pypdf==6.1.1
+ENTRYPOINT []

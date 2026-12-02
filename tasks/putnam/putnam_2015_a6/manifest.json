@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "putnam/putnam_2015_a6",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "putnam",
+    "url": "https://github.com/trishullab/PutnamBench",
+    "revision": "a635813f5edf297d928f9bd5ef8324a26bdde09c",
+    "path": "lean4/src/putnam_2015_a6.lean",
+    "license": "Apache-2.0",
+    "adaptation": "offline-adapted"
+  },
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "lean"
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "d6b3fbb1aca58eab176f5b60dc2a884c055f1c035a90b5937100a6a2d4ff29a5",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "terminal",
+      "filesystem"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 7200.0,
+    "max_model_concurrency": 4,
+    "cpu_limit": 4,
+    "memory_limit_gb": 8.0,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "source-pinned-offline-v1",
+    "success_rule_id": "fixed-statement-and-approved-axioms",
+    "raw_metric_name": "reward"
+  },
+  "adaptations": [
+    "Native Harbor wrapper around frozen upstream formal statement; proof-term-only submission.",
+    "Research challenges retain full research statements; feasibility is uncalibrated before paid pilot."
+  ],
+  "qualification": {},
+  "planner_public_files": {
+    "environment/Problem.lean": "Problem.lean",
+    "environment/lean-toolchain": "lean-toolchain"
+  }
+}

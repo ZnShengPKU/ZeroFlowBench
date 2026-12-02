@@ -1,0 +1,1 @@
+Use `python -m flowbench.adapters.business_rpc list` to discover the original benchmark tools; call `python -m flowbench.adapters.business_rpc TOOL_NAME 'JSON_ARGUMENTS'`. World state is held by the benchmark service. Tool effects occur only in this local benchmark environment.

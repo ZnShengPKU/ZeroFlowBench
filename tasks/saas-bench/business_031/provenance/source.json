@@ -1,0 +1,8 @@
+{
+  "benchmark": "saas-bench",
+  "url": "https://github.com/UniPat-AI/SaaS-Bench",
+  "revision": "aaa042140b585f80ad531bc8c9af296581426873",
+  "path": "tasks/uni-m/Business/business_031",
+  "license": "see provenance/LICENSE",
+  "adaptation": "offline-adapted"
+}

@@ -1,0 +1,6 @@
+**
+!requirements.lock
+!flowbench
+!flowbench/**
+**/__pycache__
+**/*.pyc

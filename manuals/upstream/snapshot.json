@@ -1,0 +1,49 @@
+{
+  "archived_at": "2026-10-30T13:31:12.756650+00:00",
+  "runtime_version": "hmz==0.2.2",
+  "pages": [
+    {
+      "url": "https://docs.humanfia.ai/humanize/weaver/writing-a-flow",
+      "file": "manuals/upstream/weaver-writing-a-flow.html",
+      "sha256": "033d577200bf392ab88f6b2035853fbb8f0840b045a7d1fbddc569c7c137f489",
+      "text_sha256": "63341eca45b5889d57a93b21036df27423b5bed5d21a62f43c40ed7a9d6cdd8a"
+    },
+    {
+      "url": "https://docs.humanfia.ai/humanize/weaver/testing-flows",
+      "file": "manuals/upstream/weaver-testing-flows.html",
+      "sha256": "60a5f5e078b973b1c169bdc2943659bf7e4ed0f615f0d40896aea640d605e1fc",
+      "text_sha256": "3df4c99cdc3763ec9d0ea878f397183b4683933a72310cbfb6daf07a4340df6c"
+    },
+    {
+      "url": "https://docs.humanfia.ai/humanize/reference/flows",
+      "file": "manuals/upstream/reference-flows.html",
+      "sha256": "44ca92a96644fcfe7b8a9fcaeb9872af39ab0a64398f8922032fb0f9cfed724a",
+      "text_sha256": "e18cff76d498b7ca16d395f7a3540d5e449f8b67f43cd6fd7db603738fc8f9b0"
+    },
+    {
+      "url": "https://docs.humanfia.ai/humanize/reference/agents",
+      "file": "manuals/upstream/reference-agents.html",
+      "sha256": "7a27127383b2518598a02180f772f933e4032f794b065bcd1c390ac97ac4a79f",
+      "text_sha256": "4a21e9d00e983e844d42639847e43143c20706a3f3b4ad7e9c98db4f98d5373b"
+    },
+    {
+      "url": "https://docs.humanfia.ai/humanize/reference/sdk",
+      "file": "manuals/upstream/reference-sdk.html",
+      "sha256": "94268530177c81bd84de120fad4809f9c4ae3ab24d962acb3ea371b2277ad946",
+      "text_sha256": "47d441df3bdcb046fbbfefd699b3677ddd3629b0cc96b272de45eceb81dc1d5a"
+    },
+    {
+      "url": "https://docs.humanfia.ai/humanize/reference/machines",
+      "file": "manuals/upstream/reference-machines.html",
+      "sha256": "8f9f3d979edfd78da32be5297829522a83951c71486168d97b71bd986bd7150d",
+      "text_sha256": "1fa4e966f3ed2dec7332a9ffab87f41f4f1f80f78362fe95b4fdbdad1d711c7b"
+    },
+    {
+      "url": "https://docs.humanfia.ai/humanize/reference/cli",
+      "file": "manuals/upstream/reference-cli.html",
+      "sha256": "8f4958b04d02ae8a7c3598e46028dd59aaf6846822f67fedbdf1b146879624d4",
+      "text_sha256": "d4a6813ce3c1dbd10204b66d3d92db6ac7228054f1abeeccaf0b23589c1eaf35"
+    }
+  ],
+  "note": "Official website snapshot; installed runtime and FlowBench profile take precedence if the site describes a newer API."
+}

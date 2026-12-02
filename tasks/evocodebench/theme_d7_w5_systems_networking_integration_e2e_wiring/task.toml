@@ -1,0 +1,79 @@
+schema_version = "1.2"
+multi_step_reward_strategy = "mean"
+
+[metadata]
+name = "service-mesh-health-router"
+version = "1.0.0"
+difficulty = "hard"
+category = "systems-networking-integration"
+
+[metadata.requirement_chain]
+num_steps = 8
+
+[[metadata.requirement_chain.steps]]
+step = "round-1"
+change_types = ["extension"]
+
+[[metadata.requirement_chain.steps]]
+step = "round-2"
+change_types = ["extension"]
+
+[[metadata.requirement_chain.steps]]
+step = "round-3"
+change_types = ["correction", "extension"]
+
+[[metadata.requirement_chain.steps]]
+step = "round-4"
+change_types = ["conflict", "extension"]
+
+[[metadata.requirement_chain.steps]]
+step = "round-5"
+change_types = ["extension"]
+
+[[metadata.requirement_chain.steps]]
+step = "round-6"
+change_types = ["correction", "extension"]
+
+[[metadata.requirement_chain.steps]]
+step = "round-7"
+change_types = ["extension"]
+
+[[metadata.requirement_chain.steps]]
+step = "round-8"
+change_types = ["conflict", "extension"]
+
+[verifier]
+timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
+
+[[steps]]
+name = "round-1"
+
+[[steps]]
+name = "round-2"
+
+[[steps]]
+name = "round-3"
+
+[[steps]]
+name = "round-4"
+
+[[steps]]
+name = "round-5"
+
+[[steps]]
+name = "round-6"
+
+[[steps]]
+name = "round-7"
+
+[[steps]]
+name = "round-8"

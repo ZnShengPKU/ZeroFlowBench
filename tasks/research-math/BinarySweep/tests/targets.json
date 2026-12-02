@@ -1,0 +1,10 @@
+{
+  "names": [
+    "binary_sweep_contraction_and_mixing"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

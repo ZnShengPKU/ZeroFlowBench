@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "automationbench/finance-invoice_email_extract",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "automationbench",
+    "url": "https://github.com/zapier/AutomationBench",
+    "revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+    "path": "automationbench/domains/finance/tasks.py:example_id=4001",
+    "license": "see provenance/LICENSE",
+    "adaptation": "offline-adapted"
+  },
+  "selection_reason": "Resolve policy precedence and vendor identity, then update invoice ledger and notifications.",
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "service_state"
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "0f5ce27cb1bca5c93576e4427af6166435b7e983e00e0a5aedd804ac2a74887c",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "native-business-tools"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 3600,
+    "max_model_concurrency": 4,
+    "cpu_limit": 2,
+    "memory_limit_gb": 4,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native-business-v1",
+    "success_rule_id": "upstream-all-checks-pass",
+    "raw_metric_name": "native_reward"
+  },
+  "adaptations": [
+    "Harbor packaging and fixed executor budget; upstream private task and grader preserved.",
+    "Trusted controller owns world and verifier; runner stops agent before verification.",
+    "Official public dataset with apply_noise; zapier discovery surface; not private leaderboard tasks.",
+    "Hydrate upstream default record IDs once and freeze them; retain original task in provenance/upstream-task.json."
+  ],
+  "qualification": {},
+  "planner_public_files": {
+    "public/interface.md": "interface.md"
+  }
+}

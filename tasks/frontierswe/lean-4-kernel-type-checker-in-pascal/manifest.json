@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "frontierswe/lean-4-kernel-type-checker-in-pascal",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "frontierswe",
+    "url": "https://github.com/Proximal-Labs/frontier-swe-v2",
+    "revision": "da83f84f8fbcec3cbf0f2b17c98ebc811355c2df",
+    "data_revision": null,
+    "path": "frontier-swe-v2/tasks/lean-4-kernel-type-checker-in-pascal",
+    "license": "see provenance and upstream task attributions",
+    "adaptation": "harbor-adapted"
+  },
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "repository",
+    "steps": 1
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "24ca62cad99e41af78549f75ae51e940b725ab1626760c318b137583088c5cd5",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "terminal",
+      "filesystem"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 72000.0,
+    "max_model_concurrency": 4,
+    "cpu_limit": 4,
+    "memory_limit_gb": 8.0,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native",
+    "success_rule_id": "upstream-full-pass",
+    "raw_metric_name": "upstream_reward"
+  },
+  "adaptations": [
+    "Stock Harbor test.sh entrypoint delegates to the unchanged /root/tests/test.sh in the upstream pinned separate verifier image."
+  ],
+  "planner_public_files": {},
+  "qualification": {}
+}

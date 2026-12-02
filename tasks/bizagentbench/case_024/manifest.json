@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "bizagentbench/case_024",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "bizagentbench",
+    "url": "https://github.com/ant-intl/BizAgentBench",
+    "revision": "670ec25cd934ae8c18e18f5c8f91fdfa0bb571d4",
+    "path": "payment/data/private/case_024.json",
+    "license": "see provenance/LICENSE",
+    "adaptation": "offline-adapted"
+  },
+  "selection_reason": "Net delivery guarantees, beneficiary changes, pending transfers, installment refund replanning.",
+  "protocol": {
+    "visibility": "progressive",
+    "public_task": "instruction.md",
+    "submission_kind": "service_state"
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "0f5ce27cb1bca5c93576e4427af6166435b7e983e00e0a5aedd804ac2a74887c",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "native-business-tools"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 5400,
+    "max_model_concurrency": 4,
+    "cpu_limit": 2,
+    "memory_limit_gb": 4,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native-business-v1",
+    "success_rule_id": "G-and-P-and-F",
+    "raw_metric_name": "native_reward"
+  },
+  "adaptations": [
+    "Harbor packaging and fixed executor budget; upstream private task and grader preserved.",
+    "Trusted controller owns world and verifier; runner stops agent before verification.",
+    "Customer simulator is a separately fixed role and budget, never the tested planner; no implicit auto-approval."
+  ],
+  "qualification": {},
+  "planner_public_files": {
+    "public/interface.md": "interface.md",
+    "public/agent-policy.md": "agent-policy.md"
+  }
+}

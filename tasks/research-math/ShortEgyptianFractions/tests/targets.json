@@ -1,0 +1,10 @@
+{
+  "names": [
+    "main"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

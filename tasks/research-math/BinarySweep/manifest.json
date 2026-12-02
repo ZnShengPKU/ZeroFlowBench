@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "research-math/BinarySweep",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "research-math",
+    "url": "https://github.com/openai/math",
+    "revision": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+    "path": "lean/ComparatorChallenges/BinarySweep.lean",
+    "license": "Apache-2.0",
+    "adaptation": "offline-adapted"
+  },
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "lean"
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "a9c8bd20be70a68a19485bbee78676094008249c96deaa20d162a5420f18b491",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "terminal",
+      "filesystem"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 7200.0,
+    "max_model_concurrency": 4,
+    "cpu_limit": 4,
+    "memory_limit_gb": 8.0,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "source-pinned-offline-v1",
+    "success_rule_id": "fixed-statement-and-approved-axioms",
+    "raw_metric_name": "reward"
+  },
+  "adaptations": [
+    "Native Harbor wrapper around frozen upstream formal statement; proof-term-only submission.",
+    "Research challenges retain full research statements; feasibility is uncalibrated before paid pilot."
+  ],
+  "qualification": {},
+  "planner_public_files": {
+    "environment/Problem.lean": "Problem.lean",
+    "environment/lean-toolchain": "lean-toolchain"
+  }
+}

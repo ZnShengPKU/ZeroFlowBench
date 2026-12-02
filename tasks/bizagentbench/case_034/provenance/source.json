@@ -1,0 +1,8 @@
+{
+  "benchmark": "bizagentbench",
+  "url": "https://github.com/ant-intl/BizAgentBench",
+  "revision": "670ec25cd934ae8c18e18f5c8f91fdfa0bb571d4",
+  "path": "payment/data/private/case_034.json",
+  "license": "see provenance/LICENSE",
+  "adaptation": "offline-adapted"
+}

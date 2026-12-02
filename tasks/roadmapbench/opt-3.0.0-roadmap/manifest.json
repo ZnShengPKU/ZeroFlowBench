@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "roadmapbench/opt-3.0.0-roadmap",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "roadmapbench",
+    "url": "https://github.com/UniPat-AI/RoadmapBench",
+    "revision": "9bbc3432d9cd36061c0286ac16a786c4e3bafe52",
+    "data_revision": "59184e779909300a5a0150b06b945d39da81a099",
+    "path": "RoadmapBench-data/opt-3.0.0-roadmap",
+    "license": "see provenance and upstream task attributions",
+    "adaptation": "original"
+  },
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "repository",
+    "steps": 1
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "614e6d96db4cea6c59966bd02c803f61b90087b82c8aa330227a2bdc4a53fb87",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "terminal",
+      "filesystem"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 7200,
+    "max_model_concurrency": 4,
+    "cpu_limit": 2,
+    "memory_limit_gb": 4.0,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native",
+    "success_rule_id": "upstream-full-pass",
+    "raw_metric_name": "upstream_reward"
+  },
+  "adaptations": [],
+  "planner_public_files": {},
+  "qualification": {}
+}

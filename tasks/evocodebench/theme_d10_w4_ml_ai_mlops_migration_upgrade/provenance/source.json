@@ -1,0 +1,9 @@
+{
+  "benchmark": "evocodebench",
+  "url": "https://github.com/UniPat-AI/EvoCodeBench",
+  "revision": "f8fcfaa1c9ad1c5b0bbc433323b587e4ddea2f32",
+  "data_revision": "9fcae3e5539d1c0e85e2481fe06bd6af42cc4bc6",
+  "path": "EvoCodeBench-data/evocodebench_wotraj/theme_d10_w4_ml_ai_mlops_migration_upgrade",
+  "license": "see provenance and upstream task attributions",
+  "adaptation": "original"
+}

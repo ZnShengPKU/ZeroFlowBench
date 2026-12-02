@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "deepswe/sqlite-utils-safe-import-checkpoints",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "deepswe",
+    "url": "https://github.com/datacurve-ai/deep-swe",
+    "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+    "data_revision": null,
+    "path": "deep-swe/tasks/sqlite-utils-safe-import-checkpoints",
+    "license": "see provenance and upstream task attributions",
+    "adaptation": "original"
+  },
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "repository",
+    "steps": 1
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "4acfa66e0d3bae975737e51dfcca6dfd765c21add0d4e216af8c21994e7022a3",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "terminal",
+      "filesystem"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 10800.0,
+    "max_model_concurrency": 4,
+    "cpu_limit": 2,
+    "memory_limit_gb": 8.0,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native",
+    "success_rule_id": "upstream-full-pass",
+    "raw_metric_name": "upstream_reward"
+  },
+  "adaptations": [],
+  "planner_public_files": {},
+  "qualification": {}
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "evocodebench/theme_d10_w4_ml_ai_mlops_migration_upgrade",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "evocodebench",
+    "url": "https://github.com/UniPat-AI/EvoCodeBench",
+    "revision": "f8fcfaa1c9ad1c5b0bbc433323b587e4ddea2f32",
+    "data_revision": "9fcae3e5539d1c0e85e2481fe06bd6af42cc4bc6",
+    "path": "EvoCodeBench-data/evocodebench_wotraj/theme_d10_w4_ml_ai_mlops_migration_upgrade",
+    "license": "see provenance and upstream task attributions",
+    "adaptation": "original"
+  },
+  "protocol": {
+    "visibility": "progressive",
+    "public_task": "steps/round-1/instruction.md",
+    "submission_kind": "repository",
+    "steps": 7
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "e01c8972ba4f7c740236c8f5f813ce93bc8922a42cf643c7056002822ef1b2db",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "terminal",
+      "filesystem"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 3600.0,
+    "max_model_concurrency": 4,
+    "cpu_limit": 1,
+    "memory_limit_gb": 4.0,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native",
+    "success_rule_id": "all-steps-full-pass",
+    "raw_metric_name": "upstream_reward"
+  },
+  "adaptations": [],
+  "planner_public_files": {},
+  "qualification": {}
+}

@@ -1,0 +1,6 @@
+FROM flowbench:dev
+USER root
+RUN sed -i 's|http://deb.debian.org/debian|https://mirrors.aliyun.com/debian|g' /etc/apt/sources.list.d/debian.sources && apt-get -o Acquire::http::Timeout=30 update && apt-get -o Acquire::http::Timeout=30 install -y --no-install-recommends chromium fonts-liberation && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir playwright==1.56.0
+USER 1000:1000
+ENTRYPOINT []

@@ -1,0 +1,9 @@
+{
+  "benchmark": "deepswe",
+  "url": "https://github.com/datacurve-ai/deep-swe",
+  "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+  "data_revision": null,
+  "path": "deep-swe/tasks/go-git-worktree-merge-conflicts",
+  "license": "see provenance and upstream task attributions",
+  "adaptation": "original"
+}

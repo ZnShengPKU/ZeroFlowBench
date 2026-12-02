@@ -1,0 +1,21 @@
+{
+  "repository": "Marti844/SaaS-Bench-docker",
+  "revision": "7dd94efc5325b8d11a49b5576eaa8abee1fa4aaf",
+  "files": [
+    {
+      "path": "mw-bigcapital.tar",
+      "size": 2942504448,
+      "sha256": "0d2aa61b22da276e65f93a99f6180594fbe223ccd9c966c4743feeb30bb04c22"
+    },
+    {
+      "path": "mw-hrms.tar",
+      "size": 5875620864,
+      "sha256": "aa48bfd941b878ca056b59b91ca7d1d488325fa5d4e6adea9acc50d7707f9267"
+    },
+    {
+      "path": "mw-twenty.tar",
+      "size": 2110534144,
+      "sha256": "ee2c0c6dcfaef89d721bc77aabcb029859556dc9cfce83844ee1337fa5cbdfa1"
+    }
+  ]
+}

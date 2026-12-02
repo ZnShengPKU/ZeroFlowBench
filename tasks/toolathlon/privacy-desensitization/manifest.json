@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "toolathlon/privacy-desensitization",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "toolathlon",
+    "url": "https://github.com/hkust-nlp/Toolathlon",
+    "revision": "9be8d8fe07a497b18ee61e3f2ae694e9797f39eb",
+    "path": "tasks/finalpool/privacy-desensitization",
+    "license": "No license file declared at pinned upstream revision; local evaluation only",
+    "adaptation": "offline-adapted"
+  },
+  "selection_reason": "Offline candidate from the original Toolathlon source, avoiding service-account requirements.",
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "artifacts"
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "6b9864f6e0fea0e446a3f53b9b020507c12aa57d6697c4148f6399c42dec5da9",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "allowed_tools": [
+      "native-dsh-local-tools"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 3600,
+    "max_model_concurrency": 4,
+    "cpu_limit": 2,
+    "memory_limit_gb": 4,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-toolathlon-file-grader",
+    "success_rule_id": "original-evaluator-exit-zero",
+    "raw_metric_name": "binary"
+  },
+  "adaptations": [
+    "Original inputs, preprocessing and grading retained; DSH Python/file tools replace MCP transport.",
+    "Reference-answer copy is a grader control only, never a model result.",
+    "Pure normalize_str helper extracted without unused network-client imports; its function body is unchanged."
+  ],
+  "qualification": {},
+  "planner_public_files": {}
+}

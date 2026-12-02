@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "frontierswe/spice-circuit-simulator-in-rust",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "frontierswe",
+    "url": "https://github.com/Proximal-Labs/frontier-swe-v2",
+    "revision": "da83f84f8fbcec3cbf0f2b17c98ebc811355c2df",
+    "data_revision": null,
+    "path": "frontier-swe-v2/tasks/spice-circuit-simulator-in-rust",
+    "license": "see provenance and upstream task attributions",
+    "adaptation": "harbor-adapted"
+  },
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "repository",
+    "steps": 1
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "c23f13fcab023d9743a72d3c862ac1df5a230b33986ef4503d6c3e1a76163728",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [],
+    "allowed_tools": [
+      "terminal",
+      "filesystem"
+    ]
+  },
+  "resources": {
+    "wall_time_limit_s": 72000,
+    "max_model_concurrency": 4,
+    "cpu_limit": 2,
+    "memory_limit_gb": 4.0,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native",
+    "success_rule_id": "upstream-full-pass",
+    "raw_metric_name": "upstream_reward"
+  },
+  "adaptations": [
+    "Stock Harbor test.sh entrypoint delegates to the unchanged /root/tests/test.sh in the upstream pinned separate verifier image."
+  ],
+  "planner_public_files": {},
+  "qualification": {}
+}

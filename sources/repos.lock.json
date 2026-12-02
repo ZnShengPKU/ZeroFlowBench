@@ -1,0 +1,23 @@
+[
+  {
+    "name": "AutomationBench",
+    "url": "https://github.com/zapier/AutomationBench.git",
+    "revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+    "archive_url": "https://codeload.github.com/zapier/AutomationBench/tar.gz/4a8e1061254004d9dac807054eed33fad7d1ff14",
+    "archive_sha256": "c86914cbefa7727af2de7cd34137134a5843d7c621f29ac4e4a265b84f338c87"
+  },
+  {
+    "name": "BizAgentBench",
+    "url": "https://github.com/ant-intl/BizAgentBench.git",
+    "revision": "670ec25cd934ae8c18e18f5c8f91fdfa0bb571d4",
+    "archive_url": "https://codeload.github.com/ant-intl/BizAgentBench/tar.gz/670ec25cd934ae8c18e18f5c8f91fdfa0bb571d4",
+    "archive_sha256": "a95972e15087c946ebccadedf23318d67b2829353bd2661dcb01e7c8d3ab67a5"
+  },
+  {
+    "name": "SaaS-Bench",
+    "url": "https://github.com/UniPat-AI/SaaS-Bench.git",
+    "revision": "aaa042140b585f80ad531bc8c9af296581426873",
+    "archive_url": "https://codeload.github.com/UniPat-AI/SaaS-Bench/tar.gz/aaa042140b585f80ad531bc8c9af296581426873",
+    "archive_sha256": "671e24485c2211462874393d7d33aa185eaf5b983024d2896a9d474729b42594"
+  }
+]

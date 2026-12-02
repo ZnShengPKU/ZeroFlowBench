@@ -1,0 +1,9 @@
+{
+  "benchmark": "frontierswe",
+  "url": "https://github.com/Proximal-Labs/frontier-swe-v2",
+  "revision": "da83f84f8fbcec3cbf0f2b17c98ebc811355c2df",
+  "data_revision": null,
+  "path": "frontier-swe-v2/tasks/spice-circuit-simulator-in-rust",
+  "license": "see provenance and upstream task attributions",
+  "adaptation": "harbor-adapted"
+}

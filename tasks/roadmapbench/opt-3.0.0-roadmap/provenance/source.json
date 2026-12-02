@@ -1,0 +1,9 @@
+{
+  "benchmark": "roadmapbench",
+  "url": "https://github.com/UniPat-AI/RoadmapBench",
+  "revision": "9bbc3432d9cd36061c0286ac16a786c4e3bafe52",
+  "data_revision": "59184e779909300a5a0150b06b945d39da81a099",
+  "path": "RoadmapBench-data/opt-3.0.0-roadmap",
+  "license": "see provenance and upstream task attributions",
+  "adaptation": "original"
+}

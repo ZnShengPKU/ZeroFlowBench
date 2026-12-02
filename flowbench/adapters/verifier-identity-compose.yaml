@@ -1,0 +1,7 @@
+services:
+  main:
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETUID
+      - SETGID

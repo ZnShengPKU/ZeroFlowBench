@@ -1,0 +1,403 @@
+{
+  "tasks": [
+    {
+      "task_id": "automationbench/finance-invoice_email_extract",
+      "path": "tasks/automationbench/finance-invoice_email_extract",
+      "source": {
+        "benchmark": "automationbench",
+        "url": "https://github.com/zapier/AutomationBench",
+        "revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+        "path": "automationbench/domains/finance/tasks.py:example_id=4001",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "automationbench/hr-offboarding_automation",
+      "path": "tasks/automationbench/hr-offboarding_automation",
+      "source": {
+        "benchmark": "automationbench",
+        "url": "https://github.com/zapier/AutomationBench",
+        "revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+        "path": "automationbench/domains/hr/tasks.py:example_id=5004",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "automationbench/operations-asana_fire_drill",
+      "path": "tasks/automationbench/operations-asana_fire_drill",
+      "source": {
+        "benchmark": "automationbench",
+        "url": "https://github.com/zapier/AutomationBench",
+        "revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+        "path": "automationbench/domains/operations/tasks.py:example_id=1201",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "automationbench/support-freshdesk_warranty_adjudication",
+      "path": "tasks/automationbench/support-freshdesk_warranty_adjudication",
+      "source": {
+        "benchmark": "automationbench",
+        "url": "https://github.com/zapier/AutomationBench",
+        "revision": "4a8e1061254004d9dac807054eed33fad7d1ff14",
+        "path": "automationbench/domains/support/tasks.py:example_id=1567",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "bizagentbench/case_001",
+      "path": "tasks/bizagentbench/case_001",
+      "source": {
+        "benchmark": "bizagentbench",
+        "url": "https://github.com/ant-intl/BizAgentBench",
+        "revision": "670ec25cd934ae8c18e18f5c8f91fdfa0bb571d4",
+        "path": "payment/data/private/case_001.json",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "bizagentbench/case_024",
+      "path": "tasks/bizagentbench/case_024",
+      "source": {
+        "benchmark": "bizagentbench",
+        "url": "https://github.com/ant-intl/BizAgentBench",
+        "revision": "670ec25cd934ae8c18e18f5c8f91fdfa0bb571d4",
+        "path": "payment/data/private/case_024.json",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "bizagentbench/case_034",
+      "path": "tasks/bizagentbench/case_034",
+      "source": {
+        "benchmark": "bizagentbench",
+        "url": "https://github.com/ant-intl/BizAgentBench",
+        "revision": "670ec25cd934ae8c18e18f5c8f91fdfa0bb571d4",
+        "path": "payment/data/private/case_034.json",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "deepswe/awilix-async-container-initialization",
+      "path": "tasks/deepswe/awilix-async-container-initialization",
+      "source": {
+        "benchmark": "deepswe",
+        "url": "https://github.com/datacurve-ai/deep-swe",
+        "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+        "data_revision": null,
+        "path": "deep-swe/tasks/awilix-async-container-initialization",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "deepswe/go-git-worktree-merge-conflicts",
+      "path": "tasks/deepswe/go-git-worktree-merge-conflicts",
+      "source": {
+        "benchmark": "deepswe",
+        "url": "https://github.com/datacurve-ai/deep-swe",
+        "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+        "data_revision": null,
+        "path": "deep-swe/tasks/go-git-worktree-merge-conflicts",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "deepswe/httpx-streaming-json-iteration",
+      "path": "tasks/deepswe/httpx-streaming-json-iteration",
+      "source": {
+        "benchmark": "deepswe",
+        "url": "https://github.com/datacurve-ai/deep-swe",
+        "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+        "data_revision": null,
+        "path": "deep-swe/tasks/httpx-streaming-json-iteration",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "deepswe/sqlite-utils-safe-import-checkpoints",
+      "path": "tasks/deepswe/sqlite-utils-safe-import-checkpoints",
+      "source": {
+        "benchmark": "deepswe",
+        "url": "https://github.com/datacurve-ai/deep-swe",
+        "revision": "0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea",
+        "data_revision": null,
+        "path": "deep-swe/tasks/sqlite-utils-safe-import-checkpoints",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "evocodebench/theme_d10_w4_ml_ai_mlops_migration_upgrade",
+      "path": "tasks/evocodebench/theme_d10_w4_ml_ai_mlops_migration_upgrade",
+      "source": {
+        "benchmark": "evocodebench",
+        "url": "https://github.com/UniPat-AI/EvoCodeBench",
+        "revision": "f8fcfaa1c9ad1c5b0bbc433323b587e4ddea2f32",
+        "data_revision": "9fcae3e5539d1c0e85e2481fe06bd6af42cc4bc6",
+        "path": "EvoCodeBench-data/evocodebench_wotraj/theme_d10_w4_ml_ai_mlops_migration_upgrade",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "evocodebench/theme_d12_w1_automation_productivity_greenfield_implementation",
+      "path": "tasks/evocodebench/theme_d12_w1_automation_productivity_greenfield_implementation",
+      "source": {
+        "benchmark": "evocodebench",
+        "url": "https://github.com/UniPat-AI/EvoCodeBench",
+        "revision": "f8fcfaa1c9ad1c5b0bbc433323b587e4ddea2f32",
+        "data_revision": "9fcae3e5539d1c0e85e2481fe06bd6af42cc4bc6",
+        "path": "EvoCodeBench-data/evocodebench_wotraj/theme_d12_w1_automation_productivity_greenfield_implementation",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "evocodebench/theme_d7_w5_systems_networking_integration_e2e_wiring",
+      "path": "tasks/evocodebench/theme_d7_w5_systems_networking_integration_e2e_wiring",
+      "source": {
+        "benchmark": "evocodebench",
+        "url": "https://github.com/UniPat-AI/EvoCodeBench",
+        "revision": "f8fcfaa1c9ad1c5b0bbc433323b587e4ddea2f32",
+        "data_revision": "9fcae3e5539d1c0e85e2481fe06bd6af42cc4bc6",
+        "path": "EvoCodeBench-data/evocodebench_wotraj/theme_d7_w5_systems_networking_integration_e2e_wiring",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "frontierswe/crash-proof-flash-filesystem",
+      "path": "tasks/frontierswe/crash-proof-flash-filesystem",
+      "source": {
+        "benchmark": "frontierswe",
+        "url": "https://github.com/Proximal-Labs/frontier-swe-v2",
+        "revision": "da83f84f8fbcec3cbf0f2b17c98ebc811355c2df",
+        "data_revision": null,
+        "path": "frontier-swe-v2/tasks/crash-proof-flash-filesystem",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "harbor-adapted"
+      }
+    },
+    {
+      "task_id": "frontierswe/lean-4-kernel-type-checker-in-pascal",
+      "path": "tasks/frontierswe/lean-4-kernel-type-checker-in-pascal",
+      "source": {
+        "benchmark": "frontierswe",
+        "url": "https://github.com/Proximal-Labs/frontier-swe-v2",
+        "revision": "da83f84f8fbcec3cbf0f2b17c98ebc811355c2df",
+        "data_revision": null,
+        "path": "frontier-swe-v2/tasks/lean-4-kernel-type-checker-in-pascal",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "harbor-adapted"
+      }
+    },
+    {
+      "task_id": "frontierswe/spice-circuit-simulator-in-rust",
+      "path": "tasks/frontierswe/spice-circuit-simulator-in-rust",
+      "source": {
+        "benchmark": "frontierswe",
+        "url": "https://github.com/Proximal-Labs/frontier-swe-v2",
+        "revision": "da83f84f8fbcec3cbf0f2b17c98ebc811355c2df",
+        "data_revision": null,
+        "path": "frontier-swe-v2/tasks/spice-circuit-simulator-in-rust",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "harbor-adapted"
+      }
+    },
+    {
+      "task_id": "putnam/putnam_2009_b6",
+      "path": "tasks/putnam/putnam_2009_b6",
+      "source": {
+        "benchmark": "putnam",
+        "url": "https://github.com/trishullab/PutnamBench",
+        "revision": "a635813f5edf297d928f9bd5ef8324a26bdde09c",
+        "path": "lean4/src/putnam_2009_b6.lean",
+        "license": "Apache-2.0",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "putnam/putnam_2015_a6",
+      "path": "tasks/putnam/putnam_2015_a6",
+      "source": {
+        "benchmark": "putnam",
+        "url": "https://github.com/trishullab/PutnamBench",
+        "revision": "a635813f5edf297d928f9bd5ef8324a26bdde09c",
+        "path": "lean4/src/putnam_2015_a6.lean",
+        "license": "Apache-2.0",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "putnam/putnam_2020_b6",
+      "path": "tasks/putnam/putnam_2020_b6",
+      "source": {
+        "benchmark": "putnam",
+        "url": "https://github.com/trishullab/PutnamBench",
+        "revision": "a635813f5edf297d928f9bd5ef8324a26bdde09c",
+        "path": "lean4/src/putnam_2020_b6.lean",
+        "license": "Apache-2.0",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "research-math/BalancedBoxRouting",
+      "path": "tasks/research-math/BalancedBoxRouting",
+      "source": {
+        "benchmark": "research-math",
+        "url": "https://github.com/openai/math",
+        "revision": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+        "path": "lean/ComparatorChallenges/BalancedBoxRouting.lean",
+        "license": "Apache-2.0",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "research-math/BinarySweep",
+      "path": "tasks/research-math/BinarySweep",
+      "source": {
+        "benchmark": "research-math",
+        "url": "https://github.com/openai/math",
+        "revision": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+        "path": "lean/ComparatorChallenges/BinarySweep.lean",
+        "license": "Apache-2.0",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "research-math/ShortEgyptianFractions",
+      "path": "tasks/research-math/ShortEgyptianFractions",
+      "source": {
+        "benchmark": "research-math",
+        "url": "https://github.com/openai/math",
+        "revision": "7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a",
+        "path": "lean/ComparatorChallenges/ShortEgyptianFractions.lean",
+        "license": "Apache-2.0",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "roadmapbench/dsl-2.1.0-roadmap",
+      "path": "tasks/roadmapbench/dsl-2.1.0-roadmap",
+      "source": {
+        "benchmark": "roadmapbench",
+        "url": "https://github.com/UniPat-AI/RoadmapBench",
+        "revision": "9bbc3432d9cd36061c0286ac16a786c4e3bafe52",
+        "data_revision": "59184e779909300a5a0150b06b945d39da81a099",
+        "path": "RoadmapBench-data/dsl-2.1.0-roadmap",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "roadmapbench/fal-4.0.0-roadmap",
+      "path": "tasks/roadmapbench/fal-4.0.0-roadmap",
+      "source": {
+        "benchmark": "roadmapbench",
+        "url": "https://github.com/UniPat-AI/RoadmapBench",
+        "revision": "9bbc3432d9cd36061c0286ac16a786c4e3bafe52",
+        "data_revision": "59184e779909300a5a0150b06b945d39da81a099",
+        "path": "RoadmapBench-data/fal-4.0.0-roadmap",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "roadmapbench/fbr-2.42.0-roadmap",
+      "path": "tasks/roadmapbench/fbr-2.42.0-roadmap",
+      "source": {
+        "benchmark": "roadmapbench",
+        "url": "https://github.com/UniPat-AI/RoadmapBench",
+        "revision": "9bbc3432d9cd36061c0286ac16a786c4e3bafe52",
+        "data_revision": "59184e779909300a5a0150b06b945d39da81a099",
+        "path": "RoadmapBench-data/fbr-2.42.0-roadmap",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "roadmapbench/opt-3.0.0-roadmap",
+      "path": "tasks/roadmapbench/opt-3.0.0-roadmap",
+      "source": {
+        "benchmark": "roadmapbench",
+        "url": "https://github.com/UniPat-AI/RoadmapBench",
+        "revision": "9bbc3432d9cd36061c0286ac16a786c4e3bafe52",
+        "data_revision": "59184e779909300a5a0150b06b945d39da81a099",
+        "path": "RoadmapBench-data/opt-3.0.0-roadmap",
+        "license": "see provenance and upstream task attributions",
+        "adaptation": "original"
+      }
+    },
+    {
+      "task_id": "saas-bench/business_023",
+      "path": "tasks/saas-bench/business_023",
+      "source": {
+        "benchmark": "saas-bench",
+        "url": "https://github.com/UniPat-AI/SaaS-Bench",
+        "revision": "aaa042140b585f80ad531bc8c9af296581426873",
+        "path": "tasks/uni-m/Business/business_023",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "saas-bench/business_031",
+      "path": "tasks/saas-bench/business_031",
+      "source": {
+        "benchmark": "saas-bench",
+        "url": "https://github.com/UniPat-AI/SaaS-Bench",
+        "revision": "aaa042140b585f80ad531bc8c9af296581426873",
+        "path": "tasks/uni-m/Business/business_031",
+        "license": "see provenance/LICENSE",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "toolathlon/excel-data-transformation",
+      "path": "tasks/toolathlon/excel-data-transformation",
+      "source": {
+        "benchmark": "toolathlon",
+        "url": "https://github.com/hkust-nlp/Toolathlon",
+        "revision": "9be8d8fe07a497b18ee61e3f2ae694e9797f39eb",
+        "path": "tasks/finalpool/excel-data-transformation",
+        "license": "No license file declared at pinned upstream revision; local evaluation only",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "toolathlon/privacy-desensitization",
+      "path": "tasks/toolathlon/privacy-desensitization",
+      "source": {
+        "benchmark": "toolathlon",
+        "url": "https://github.com/hkust-nlp/Toolathlon",
+        "revision": "9be8d8fe07a497b18ee61e3f2ae694e9797f39eb",
+        "path": "tasks/finalpool/privacy-desensitization",
+        "license": "No license file declared at pinned upstream revision; local evaluation only",
+        "adaptation": "offline-adapted"
+      }
+    },
+    {
+      "task_id": "toolathlon/reimbursement-form-filler",
+      "path": "tasks/toolathlon/reimbursement-form-filler",
+      "source": {
+        "benchmark": "toolathlon",
+        "url": "https://github.com/hkust-nlp/Toolathlon",
+        "revision": "9be8d8fe07a497b18ee61e3f2ae694e9797f39eb",
+        "path": "tasks/finalpool/reimbursement-form-filler",
+        "license": "No license file declared at pinned upstream revision; local evaluation only",
+        "adaptation": "offline-adapted"
+      }
+    }
+  ],
+  "downloads": []
+}

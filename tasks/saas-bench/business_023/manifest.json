@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "task_format": "harbor",
+  "task_id": "saas-bench/business_023",
+  "split": "test",
+  "readiness": "source-package-build-required",
+  "source": {
+    "benchmark": "saas-bench",
+    "url": "https://github.com/UniPat-AI/SaaS-Bench",
+    "revision": "aaa042140b585f80ad531bc8c9af296581426873",
+    "path": "tasks/uni-m/Business/business_023",
+    "license": "see provenance/LICENSE",
+    "adaptation": "offline-adapted"
+  },
+  "selection_reason": "Approve HR reimbursement, settle accounting bill, and close linked CRM follow-up.",
+  "protocol": {
+    "visibility": "static",
+    "public_task": "instruction.md",
+    "submission_kind": "service_state"
+  },
+  "environment": {
+    "image_digest": null,
+    "initial_state_hash": "0f5ce27cb1bca5c93576e4427af6166435b7e983e00e0a5aedd804ac2a74887c",
+    "dependency_lock_hash": "391b3a5bd6b06779957ce3446f3d654a2a9bf1719861f2469da159ecbb46db96",
+    "local_services": [
+      "hrms",
+      "bigcapital",
+      "twenty"
+    ],
+    "allowed_tools": [
+      "gui"
+    ],
+    "service_images": {
+      "hrms": "sha256:038daf90ea45b7a42a2e89c9cf5aa3fa04c902812a3da35804cc75aa3be1b20b",
+      "bigcapital": "sha256:98e64ae1bcd9d99456b6ba4560a7d116b1de1d3a58ac753574071baf3473bd64",
+      "twenty": "sha256:66c4eb580090f72488f924627bbf0ce46105c908675e621cd68c94210e7bf877"
+    }
+  },
+  "resources": {
+    "wall_time_limit_s": 3600,
+    "max_model_concurrency": 4,
+    "cpu_limit": 2,
+    "memory_limit_gb": 4,
+    "gpu_spec": "none",
+    "max_requests": 512,
+    "max_output_tokens": 131072
+  },
+  "verification": {
+    "verifier_id": "upstream-native-business-v1",
+    "success_rule_id": "upstream-all-checks-pass",
+    "raw_metric_name": "native_reward"
+  },
+  "adaptations": [
+    "Harbor packaging and fixed executor budget; upstream private task and grader preserved.",
+    "Trusted controller owns world and verifier; runner stops agent before verification.",
+    "Actual seeded HRMS/BigCapital/Twenty GUI; upstream DB verifier, no file-task substitution."
+  ],
+  "qualification": {},
+  "planner_public_files": {
+    "public/interface.md": "interface.md"
+  }
+}

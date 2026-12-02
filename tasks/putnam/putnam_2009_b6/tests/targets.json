@@ -1,0 +1,10 @@
+{
+  "names": [
+    "putnam_2009_b6"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
