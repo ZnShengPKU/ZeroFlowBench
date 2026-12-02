@@ -65,6 +65,10 @@ well. This also makes no paid model calls.
 .venv/bin/python scripts/reproduce.py build
 ```
 
+If Docker's build bridge cannot reach package mirrors but the Linux host can,
+use `build --build-network host`. This changes only dependency installation
+during image construction; task execution still uses isolated networks.
+
 Docker build contexts live under `tasks/<benchmark>/<task>/environment/`.
 Small source/build inputs and task-specific graders are checked in. The Go
 toolchain is copied from its versioned official Docker image. The upstream business

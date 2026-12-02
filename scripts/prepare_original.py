@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -21,6 +22,8 @@ def prepare(task):
     result = {'task_id': group + '/' + name, 'status': 'failed', 'images': {}}
     with (output / 'build.log').open('w') as log:
         def run(args):
+            if args[0]=='build' and os.environ.get('FLOWBENCH_BUILD_NETWORK'):
+                args=[args[0],'--network',os.environ['FLOWBENCH_BUILD_NETWORK'],*args[1:]]
             subprocess.run(['docker', *args], stdout=log, stderr=subprocess.STDOUT, check=True, timeout=7200)
         try:
             for phase, cfg in [('agent', config['environment']), ('verifier', config.get('verifier', {}).get('environment', {}))]:

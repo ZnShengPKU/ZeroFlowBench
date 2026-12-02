@@ -25,7 +25,11 @@ BUSINESS={'automationbench','bizagentbench','saas-bench'}
 def read(p):return json.loads(Path(p).read_text())
 def write(p,d):
     p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
-def call(cmd,**kwargs):return subprocess.run([str(x) for x in cmd],check=True,**kwargs)
+def call(cmd,**kwargs):
+    cmd=[str(x) for x in cmd]
+    if cmd[:2]==['docker','build'] and os.environ.get('FLOWBENCH_BUILD_NETWORK'):
+        cmd[2:2]=['--network',os.environ['FLOWBENCH_BUILD_NETWORK']]
+    return subprocess.run(cmd,check=True,**kwargs)
 def capture(cmd):return subprocess.check_output([str(x) for x in cmd],text=True).strip()
 def digest(p):
     with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -211,11 +215,13 @@ def run_suite(args,rows):
     write(out/'summary.json',{'completed':len(results),'passed':sum(r['rubric']['score']==1 for r in results),
         'infrastructure_errors':sum(r['rubric'].get('failure_category')=='infrastructure_error' for r in results),'mock':not args.live,'ranking_eligible':False})
     print(json.dumps(read(out/'summary.json')))
+    if read(out/'summary.json')['infrastructure_errors']:raise SystemExit(2)
 
 
 def main():
     parser=argparse.ArgumentParser();sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('prepare');sub.add_parser('doctor');b=sub.add_parser('build');b.add_argument('--task',action='append')
+    b.add_argument('--build-network',choices=['default','host','none'],default='default',help='build-time network only; task execution remains isolated')
     r=sub.add_parser('run');r.add_argument('--task',action='append');r.add_argument('--output',type=Path,required=True)
     r.add_argument('--live',action='store_true');r.add_argument('--mock',action='store_true');r.add_argument('--workers',type=int,default=2)
     r.add_argument('--native-planner',action='store_true',help='exercise actual Claude Code with the mock model transport')
@@ -224,7 +230,9 @@ def main():
     w=sub.add_parser('_verify');w.add_argument('dest',type=Path);w.add_argument('task',type=Path);w.add_argument('runtime',type=Path);w.add_argument('--live',action='store_true')
     args=parser.parse_args()
     if args.command=='prepare':prepare()
-    elif args.command=='build':build(selected(args.task))
+    elif args.command=='build':
+        os.environ['FLOWBENCH_BUILD_NETWORK']=args.build_network
+        build(selected(args.task))
     elif args.command=='run':run_suite(args,selected(args.task))
     elif args.command=='_verify':verify_worker(args.dest,args.task,args.runtime,args.live)
     else:
