@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -38,7 +39,8 @@ def main():
             raise ValueError(f'Existing image integrity mismatch: {archive}')
         print(json.dumps({'image': row['path'], 'sha256': row['sha256'], 'verified': True}), flush=True)
         if args.load:
-            subprocess.run(['sudo', '-n', 'docker', 'load', '-i', str(archive)], check=True)
+            docker=['docker'] if os.geteuid()==0 else ['sudo','-n','docker']
+            subprocess.run(docker+['load','-i',str(archive)],check=True)
 
 
 if __name__ == '__main__':
