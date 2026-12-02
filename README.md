@@ -79,6 +79,13 @@ in `sources/saas-selected-images.lock.json`. Some upstream task Dockerfiles
 depend on public registry images; the repository cannot serve those external
 registries during an outage.
 
+If a pinned Frontier image has been imported with `docker load`, its original
+registry tag can be absent. The builder can recognize it using the root
+filesystem and execution-configuration fingerprints in
+`sources/image-content.lock.json`; it never treats a similarly named image as
+equivalent. If neither verified cache nor registry access is available, the
+build reports that task as failed instead of substituting another image.
+
 Build output and local image identities are generated under `results/` and
 `experiments/`; neither is versioned. No hard-coded image ID from the original
 test machine is required for the runner image.

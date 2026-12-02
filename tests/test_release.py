@@ -9,6 +9,14 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_image_content_fingerprint_checks_rootfs_and_config(self):
+        from scripts.image_cache import fingerprint
+        image={'Os':'linux','Architecture':'amd64','RootFS':{'Layers':['sha256:a']},'Config':{'Cmd':['python']}}
+        before=fingerprint(image,['Cmd'])
+        image['Config']['Cmd']=['sh']
+        self.assertNotEqual(before,fingerprint(image,['Cmd']))
+        image['Config']['Cmd']=['python'];image['RootFS']['Layers']=['sha256:b']
+        self.assertNotEqual(before,fingerprint(image,['Cmd']))
     def test_all_32_tasks_have_complete_build_contexts(self):
         catalog=json.loads((ROOT/'sources/tasks.lock.json').read_text())
         self.assertEqual(len(catalog['tasks']),32)

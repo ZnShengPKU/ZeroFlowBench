@@ -28,11 +28,17 @@ def prepare(task):
         try:
             for phase, cfg in [('agent', config['environment']), ('verifier', config.get('verifier', {}).get('environment', {}))]:
                 image = cfg.get('docker_image')
+                requested_reference=image
+                content_cache=False
                 if group == 'roadmapbench' and phase == 'agent':
                     image = None  # complete original build context is pinned locally
                 if image:
                     cached = subprocess.run(['docker','image','inspect',image],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-                    if cached.returncode:run(['pull', image])
+                    if cached.returncode:
+                        from scripts.image_cache import find_verified_image
+                        verified=find_verified_image(image)
+                        if verified:image=verified;content_cache=True
+                        else:run(['pull', image])
                 elif phase == 'agent':
                     original = task / 'environment/Dockerfile'
                     recipe = original.read_text()
@@ -67,7 +73,7 @@ def prepare(task):
                     result['images'][phase] = result['images']['agent']
                     continue
                 identity = subprocess.check_output(['docker', 'image', 'inspect', '--format', '{{.Id}}', image], text=True).strip()
-                result['images'][phase] = {'reference': image, 'id': identity}
+                result['images'][phase] = {'reference': requested_reference or image, 'id': identity,'verified_content_cache':content_cache}
             result['status'] = 'built'
         except Exception as error:
             result['error'] = str(error)

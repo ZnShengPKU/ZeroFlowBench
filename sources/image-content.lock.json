@@ -1,0 +1,104 @@
+[
+  {
+    "reference": "us-west1-docker.pkg.dev/proximal-core-0/proximal-evals-public/crash-proof-flash-filesystem@sha256:c7f7db75191e50b83dab378cd1b658dd257fee43b72342a0744b49625324a63f",
+    "original_config_digest": "sha256:45bdc0488a53e23f431f98d3a348d8f7ffd0c87f5156d5c8a563b7a835cb5d16",
+    "fields": [
+      "Env",
+      "Cmd",
+      "Entrypoint",
+      "User",
+      "WorkingDir",
+      "Labels",
+      "StopSignal",
+      "ExposedPorts",
+      "Volumes",
+      "Healthcheck"
+    ],
+    "fingerprint": "42dfd5bf52f7a2213c4e082d6a7963213ab84483bb8188d5768bd7c9398b019f"
+  },
+  {
+    "reference": "us-west1-docker.pkg.dev/proximal-core-0/proximal-evals-public/crash-proof-flash-filesystem@sha256:bc71b5fad64de580c747e72d124a1445ed15389e6f1b376a937b2cb8207eed44",
+    "original_config_digest": "sha256:45de4efb2873f9434539fc3ee120308c9bfc64207f5decedd2995c6f588d0005",
+    "fields": [
+      "Env",
+      "Cmd",
+      "Entrypoint",
+      "User",
+      "WorkingDir",
+      "Labels",
+      "StopSignal",
+      "ExposedPorts",
+      "Volumes",
+      "Healthcheck"
+    ],
+    "fingerprint": "88a6fa1fda25f36120258e2d55a704bc082ad86f4ce600c6617b7d2ce6036c10"
+  },
+  {
+    "reference": "us-west1-docker.pkg.dev/proximal-core-0/proximal-evals-public/lean-4-kernel-type-checker-in-pascal@sha256:5bd342bd9859301cb1f2ce2f70cff2b244a155f803772253395f9de5e20d2865",
+    "original_config_digest": "sha256:c382ad78f8f97e5ec81df496a44ab24456877a76f4bd536fa48949861cba808d",
+    "fields": [
+      "Env",
+      "Cmd",
+      "Entrypoint",
+      "User",
+      "WorkingDir",
+      "Labels",
+      "StopSignal",
+      "ExposedPorts",
+      "Volumes",
+      "Healthcheck"
+    ],
+    "fingerprint": "304a9560f94cd133500d130e6b1ac542064b7796532cfd7b40f41a88410ae0f9"
+  },
+  {
+    "reference": "us-west1-docker.pkg.dev/proximal-core-0/proximal-evals-public/lean-4-kernel-type-checker-in-pascal@sha256:505f8570c8d93612ff3e62c550a871d5ae31c5ec0bc854c763bce3b81b0589ac",
+    "original_config_digest": "sha256:fa2e72f69de98a607429f08dd020ece9982b4ed36937ca012f172eb78104fc5f",
+    "fields": [
+      "Env",
+      "Cmd",
+      "Entrypoint",
+      "User",
+      "WorkingDir",
+      "Labels",
+      "StopSignal",
+      "ExposedPorts",
+      "Volumes",
+      "Healthcheck"
+    ],
+    "fingerprint": "27cd1cb541299a3b898e9a428d3ace10597d5419db9b7670c66d78eb80873da8"
+  },
+  {
+    "reference": "us-west1-docker.pkg.dev/proximal-core-0/proximal-evals-public/spice-circuit-simulator-in-rust@sha256:38c0e97b6f05fc612c3ee93fca8a6a4f00a01fbcea04b90ed8a416fd1bc18ec2",
+    "original_config_digest": "sha256:60ff3d6047fba91f737745a88291a6ed02e32e97965afd59b564fcc18b91bdaf",
+    "fields": [
+      "Env",
+      "Cmd",
+      "Entrypoint",
+      "User",
+      "WorkingDir",
+      "Labels",
+      "StopSignal",
+      "ExposedPorts",
+      "Volumes",
+      "Healthcheck"
+    ],
+    "fingerprint": "867d1420a483566acccd0dbfcc4c91e3e288831ca2aae681b58ed391e92da6fa"
+  },
+  {
+    "reference": "us-west1-docker.pkg.dev/proximal-core-0/proximal-evals-public/spice-circuit-simulator-in-rust@sha256:21595eb4e1e8a5722e559cf4a4029ef015c92dc153e46c34bc17040f4b8aa755",
+    "original_config_digest": "sha256:39f330a3020aab0208f4584bc7ea979ab1d578084015feaa49d9fdd2ac9ace68",
+    "fields": [
+      "Env",
+      "Cmd",
+      "Entrypoint",
+      "User",
+      "WorkingDir",
+      "Labels",
+      "StopSignal",
+      "ExposedPorts",
+      "Volumes",
+      "Healthcheck"
+    ],
+    "fingerprint": "a5fb2d778f6e94796a5f2eadb3172881614d29a6d426032c20e12121729cfe0d"
+  }
+]
