@@ -151,6 +151,7 @@ def verify_worker(dest,task,runtime,live):
 
 
 def run_suite(args,rows):
+    if args.live and args.mock:raise ValueError('choose --live or --mock, not both')
     if args.live and not os.environ.get(args.key_env):raise ValueError('export '+args.key_env+' before --live')
     if args.live and not os.environ.get('DEEPSEEK_API_KEY'):raise ValueError('export DEEPSEEK_API_KEY for the fixed executor')
     if args.live and args.model.lower().startswith(('gpt','openai/gpt')):raise ValueError('GPT planners require a Codex adapter; this release supports Claude Code planners only')
@@ -166,6 +167,8 @@ def run_suite(args,rows):
     config={'mode':'live' if args.live else 'mock','planner':{'model':args.model,'base_url':args.base_url,'key_env':args.key_env},
         'executor':{'model':'deepseek-flash','base_url':'https://api.deepseek.com'},
         'customer':{'model':'deepseek-flash','base_url':'https://api.deepseek.com/v1','api_key_env':'DEEPSEEK_API_KEY','temperature':0,'timeout_seconds':120,'trust_env':False}}
+    if (out/'run.locked.json').exists() and read(out/'run.locked.json')['config']!=config:
+        raise ValueError('existing output belongs to a different model/configuration; use a new output directory')
     write(out/'run.locked.json',{'tasks':[r['task_id'] for r in rows],'config':config,'runtime_sha256':package_hash(runtime),
         'generation_harness':'Claude Code','execution_harness':'Humanize/DSH','runner':'Harbor','limits':{'calls':None,'tokens':None,'time':None,'cost':None},'mock':not args.live})
     for row in rows:

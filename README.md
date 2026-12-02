@@ -39,7 +39,7 @@ this release rather than silently run under the wrong harness.
 ## Install and make a first run without API keys
 
 ```bash
-git clone <this-repository-url> FlowBench
+git clone https://github.com/ZnShengPKU/FlowBench.git
 cd FlowBench
 make setup
 .venv/bin/python scripts/reproduce.py doctor

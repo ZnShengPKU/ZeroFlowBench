@@ -17,21 +17,21 @@ Import the public API from `hmz.flows`. Each agent exposes `spawn()` and
 `run(prompt, session=session, env=envs["workspace"])`. Reusing a session retains
 conversation state. Distinct sessions can be scheduled with `asyncio.gather`.
 Backend bindings in this profile must all be `dsh`; the platform owns the model,
-credentials, endpoint and budgets. Do not embed final patches, proofs, model IDs,
+credentials and endpoint. Do not embed final patches, proofs, model IDs,
 secrets or remote dependencies. Domain knowledge, algorithm suggestions, review
 steps, bounded loops and recovery decisions may be embedded in prompts.
 
 Every downstream execution task uses Harbor format. The planner runs in an ordinary
-single-agent harness with at most 20 model calls. There is no benchmark-imposed
-generation token or elapsed-time cap. Token usage and elapsed time are recorded
+single-agent Claude Code harness without a model-call limit. There is no benchmark-imposed
+generation or execution token, elapsed-time or dollar cap. Token usage and elapsed time are recorded
 for analysis only. Provider response/context limits still apply. It may read its
 workflow.py draft, revise it and check syntax before completing or submitting.
 The planner receives only the Harbor public task projection, initial assets and this manual; it must
-not run the task or see hidden tests. One sealed submission per independent trial, after bounded multi-turn generation.
+not run the task or see hidden tests. One sealed submission per independent trial, after generation finishes normally.
 Invalid submissions are failures, not opportunities for an automatic repair pass.
 AST validation is a contract check, not a security boundary. All external Python
 submissions require a container. Development smoke runs execute repository-owned
-flows only and use fake agent drivers. They do not measure model competence.
+flows through native harnesses with mock model responses. They do not measure model competence.
 
 Current import allowlist: hmz, asyncio, json, math, re, typing, dataclasses,
 collections, pydantic.
@@ -39,12 +39,11 @@ collections, pydantic.
 For progressive Harbor tasks, the same sealed flow entry point is invoked once
 per revealed stage. The workspace persists; each invocation starts fresh flow
 sessions. No planner reentry or access to future instructions is permitted.
-The execution request/token/time budget is shared across stages. The original
-Harbor step aggregation remains in force. Each executor inference response is
-capped at 8192 output tokens, or the smaller remaining trial allowance. Failed
-or cancelled stages still consume their budget. If provider usage is lost, its
-reserved output allowance remains consumed and the infrastructure error is
-recorded; unknown usage or cost is not reported as zero.
+The original Harbor step aggregation remains in force. The benchmark does not
+cap execution requests, cumulative output tokens, total duration or cost, and
+does not add a per-response max_tokens limit. Provider-native limits may still
+apply. Every failed or cancelled call remains part of the usage/cost record;
+unknown usage or cost is not reported as zero.
 
 Business tools are reached through the executor's terminal using
 `python -m flowbench.adapters.business_rpc list`, followed by
