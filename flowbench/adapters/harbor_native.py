@@ -1,5 +1,6 @@
 """Native Humanize agent hosted by Harbor, including its multi-step lifecycle."""
 import json
+import os
 import shlex
 from pathlib import Path
 import tempfile
@@ -20,11 +21,15 @@ class NativeDockerEnvironment(OfflineDockerEnvironment):
             raise ValueError('pinned portable runtime is missing')
         super().__init__(*args, **kwargs)
         self.native_overlay = self.gateway_dir / 'native-compose.json'
+        # Raise default /tmp tmpfs from 2g to 6g (overridable via FLOWBENCH_TMPFS_SIZE)
+        # to prevent ENOSPC on large Frontier-SWE workloads (e.g., crash-proof-flash-filesystem)
+        # and long-running session logs.
+        tmpfs_size = os.environ.get('FLOWBENCH_TMPFS_SIZE', '6g')
         overlay = {'services': {'main': {'volumes': [
             f'{self.flowbench_runtime}:/opt/fb-python:ro',
             f'{ROOT / "flowbench"}:/opt/flowbench/flowbench:ro',
             f'{self.gateway_dir}:/gateway:ro'],
-            'tmpfs': ['/tmp:rw,exec,nosuid,nodev,size=2g,mode=1777'],
+            'tmpfs': [f'/tmp:rw,exec,nosuid,nodev,size={tmpfs_size},mode=1777'],
             'environment': {'PYTHONPATH': '/opt/flowbench', 'PYTHONDONTWRITEBYTECODE': '1'}}}}
         self.native_overlay.write_text(json.dumps(overlay))
 
