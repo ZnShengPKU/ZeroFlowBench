@@ -2,7 +2,7 @@
 
 > 📌 **北京大学 2026 秋季学期《机器学习》课程大作业**（Machine Learning, Peking University, 2026Fall）
 
-[简体中文](README.md) | [English](README.en.md)
+[简体中文](README.md) | [English](README.en.md) | 📄 [论文 PDF](docs/FlowBench_paper.pdf)
 
 评估模型能否设计一个 **Humanize flow** 来解决某个固定的 Harbor 任务。本仓库包含运行器（runner）、精选的 32 个任务包、Dockerfile 及其构建输入、源码版本锁定以及安装命令。不包含 API 密钥、历史运行结果、容器镜像、完整的上游基准仓库或完整的上游文档集合。
 
