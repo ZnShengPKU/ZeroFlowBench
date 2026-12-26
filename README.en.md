@@ -1,4 +1,4 @@
-# FlowBench
+# ZeroFlowBench
 
 > 📌 **Course project for Machine Learning, Peking University, 2026Fall**（北京大学 2026 秋季学期《机器学习》课程大作业）
 
@@ -9,6 +9,8 @@ Harbor task. This repository includes the runner, 32 selected task packages,
 Dockerfiles and their build inputs, source revision locks, and setup commands.
 It does not include API keys, prior runs, container images, complete upstream
 benchmark repositories, or the full upstream documentation collections.
+
+> Note: the repository is named ZeroFlowBench, while the Python package name, `FLOWBENCH_*` environment variables, Docker image tags (e.g. `flowbench:dev`, `flowbench-lean:*`), and in-task paths `/opt/flowbench` still use the internal codename `flowbench`.
 
 ## Protocol
 
@@ -43,8 +45,8 @@ this release rather than silently run under the wrong harness.
 ## Install and make a first run without API keys
 
 ```bash
-git clone https://github.com/ZnShengPKU/FlowBench.git
-cd FlowBench
+git clone https://github.com/ZnShengPKU/ZeroFlowBench.git
+cd ZeroFlowBench
 make setup
 .venv/bin/python scripts/reproduce.py doctor
 .venv/bin/python scripts/reproduce.py prepare

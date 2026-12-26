@@ -1,10 +1,12 @@
-# FlowBench
+# ZeroFlowBench
 
 > 📌 **北京大学 2026 秋季学期《机器学习》课程大作业**（Machine Learning, Peking University, 2026Fall）
 
 [简体中文](README.md) | [English](README.en.md)
 
 评估模型能否设计一个 **Humanize flow** 来解决某个固定的 Harbor 任务。本仓库包含运行器（runner）、精选的 32 个任务包、Dockerfile 及其构建输入、源码版本锁定以及安装命令。不包含 API 密钥、历史运行结果、容器镜像、完整的上游基准仓库或完整的上游文档集合。
+
+> 说明：仓库名为 ZeroFlowBench，但代码包名、`FLOWBENCH_*` 环境变量、Docker 镜像标签（如 `flowbench:dev`、`flowbench-lean:*`）及任务内路径 `/opt/flowbench` 仍沿用 `flowbench` 这一内部代号。
 
 ## 协议
 
@@ -34,8 +36,8 @@ GPT 规划器需要 Codex 适配器，本版本会显式拒绝，而不是在错
 ## 无需 API 密钥的安装与首次运行
 
 ```bash
-git clone https://github.com/ZnShengPKU/FlowBench.git
-cd FlowBench
+git clone https://github.com/ZnShengPKU/ZeroFlowBench.git
+cd ZeroFlowBench
 make setup
 .venv/bin/python scripts/reproduce.py doctor
 .venv/bin/python scripts/reproduce.py prepare
