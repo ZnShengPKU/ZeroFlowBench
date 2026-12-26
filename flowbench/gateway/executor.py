@@ -8,10 +8,12 @@ import hashlib
 import http.client
 import json
 import os
+import random
 import socket
 import socketserver
 import threading
 import time
+import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -80,6 +82,26 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise PolicyError('provider redirects are disabled')
 
 
+# Opt-in retry policy for transient upstream rate limits / 5xx / socket drops.
+# Defaults to 0 retries to preserve the strict "no automatic paid retry" behavior.
+TRANSIENT_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
+TRANSIENT_ERRORS = (
+    http.client.IncompleteRead,
+    http.client.RemoteDisconnected,
+    urllib.error.URLError,
+    TimeoutError,
+    ConnectionResetError,
+    BrokenPipeError,
+)
+
+
+def _retry_config():
+    retries = max(0, int(os.environ.get('FLOWBENCH_TRANSIENT_RETRIES', '0')))
+    min_s = max(0.0, float(os.environ.get('FLOWBENCH_RETRY_MIN_S', '5.0')))
+    max_s = max(min_s, float(os.environ.get('FLOWBENCH_RETRY_MAX_S', '10.0')))
+    return retries, min_s, max_s
+
+
 class Gateway:
     def __init__(self, *, socket_path, ledger, model='deepseek-flash', mode='mock', base_url='https://api.deepseek.com', max_requests=512, max_output_tokens=131072, concurrency=4, fixture=False):
         if mode not in {'mock', 'live'}: raise ValueError('invalid mode')
@@ -128,9 +150,27 @@ class Gateway:
                 headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + self.key}
                 upstream_path = '/chat/completions' if path.endswith('/chat/completions') else '/anthropic/v1/messages'
                 if path.endswith('/messages'): headers.update({'x-api-key': self.key, 'anthropic-version': '2023-06-01'})
-                req = urllib.request.Request(self.base_url + upstream_path, data=json.dumps(outbound).encode(), headers=headers)
-                with urllib.request.build_opener(NoRedirect).open(req, timeout=180) as result:
-                    response = json.loads(result.read(16 * 1024 * 1024))
+                payload_bytes = json.dumps(outbound).encode()
+                opener = urllib.request.build_opener(NoRedirect)
+                max_retries, retry_min_s, retry_max_s = _retry_config()
+                # Construct a fresh POST Request on each attempt; retries are disabled by default (max_retries=0).
+                for attempt in range(max_retries + 1):
+                    try:
+                        req = urllib.request.Request(self.base_url + upstream_path, data=payload_bytes, headers=dict(headers), method='POST')
+                        with opener.open(req, timeout=180) as result:
+                            response = json.loads(result.read(16 * 1024 * 1024))
+                        break
+                    except urllib.error.HTTPError as exc:
+                        if exc.code in TRANSIENT_HTTP_CODES and attempt < max_retries:
+                            exc.read()
+                            time.sleep(random.uniform(retry_min_s, retry_max_s))
+                            continue
+                        raise
+                    except TRANSIENT_ERRORS:
+                        if attempt < max_retries:
+                            time.sleep(random.uniform(retry_min_s, retry_max_s))
+                            continue
+                        raise
             usage = response.get('usage', {})
             tokens = usage.get('completion_tokens', usage.get('output_tokens'))
             if type(tokens) is not int or tokens < 0: raise PolicyError('missing provider usage')

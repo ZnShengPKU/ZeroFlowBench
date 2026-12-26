@@ -27,8 +27,16 @@ def write(p,d):
     p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
 def call(cmd,**kwargs):
     cmd=[str(x) for x in cmd]
-    if cmd[:2]==['docker','build'] and os.environ.get('FLOWBENCH_BUILD_NETWORK'):
-        cmd[2:2]=['--network',os.environ['FLOWBENCH_BUILD_NETWORK']]
+    if cmd[:2]==['docker','build']:
+        extra=[]
+        if os.environ.get('FLOWBENCH_BUILD_NETWORK'):
+            extra+=['--network',os.environ['FLOWBENCH_BUILD_NETWORK']]
+        # Forward host proxy settings as Docker build-args when present so builds succeed behind proxies.
+        for key in ('http_proxy','https_proxy','HTTP_PROXY','HTTPS_PROXY','no_proxy','NO_PROXY'):
+            if os.environ.get(key):
+                extra+=['--build-arg',f'{key}={os.environ[key]}']
+        if extra:
+            cmd[2:2]=extra
     return subprocess.run(cmd,check=True,**kwargs)
 def capture(cmd):return subprocess.check_output([str(x) for x in cmd],text=True).strip()
 def digest(p):

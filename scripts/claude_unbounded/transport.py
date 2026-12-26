@@ -6,15 +6,36 @@ the untrusted container. No benchmark token/time ceiling is imposed.
 """
 from contextlib import contextmanager
 import fcntl
+import http.client
 import http.server
 import json
 import os
 from pathlib import Path
+import random
 import socketserver
 import threading
 import time
 import urllib.request
 import urllib.error
+
+# Opt-in retry policy for transient upstream rate limits / 5xx / stream drops.
+# Defaults to 0 retries to preserve the strict "no automatic paid retry" behavior.
+TRANSIENT_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
+TRANSIENT_ERRORS = (
+    http.client.IncompleteRead,
+    http.client.RemoteDisconnected,
+    urllib.error.URLError,
+    TimeoutError,
+    ConnectionResetError,
+    BrokenPipeError,
+)
+
+
+def _retry_config():
+    retries = max(0, int(os.environ.get('FLOWBENCH_TRANSIENT_RETRIES', '0')))
+    min_s = max(0.0, float(os.environ.get('FLOWBENCH_RETRY_MIN_S', '5.0')))
+    max_s = max(min_s, float(os.environ.get('FLOWBENCH_RETRY_MAX_S', '10.0')))
+    return retries, min_s, max_s
 
 
 class Transport:
@@ -85,16 +106,46 @@ class Transport:
                         headers = {k:v for k,v in self.headers.items() if k.lower() not in
                                    {'host','authorization','x-api-key','content-length','connection','accept-encoding'}}
                         headers.update(Authorization='Bearer '+owner.key, **{'x-api-key':owner.key,'Accept-Encoding':'identity'})
-                        request = urllib.request.Request(owner.base_url + self.path, data=data, headers=headers)
-                        with urllib.request.urlopen(request, timeout=600) as response:
-                            self.send_response(response.status)
-                            self.send_header('Content-Type', response.headers.get('Content-Type', 'text/event-stream'))
-                            self.end_headers()
-                            with (owner.output / f'response-{index:02d}.sse').open('wb') as evidence:
-                                while chunk := response.read1(65536):
-                                    evidence.write(chunk); evidence.flush()
-                                    self.wfile.write(chunk); self.wfile.flush()
-                            rec.update(status='completed', http_status=response.status)
+                        max_retries, retry_min_s, retry_max_s = _retry_config()
+                        if max_retries <= 0:
+                            request = urllib.request.Request(owner.base_url + self.path, data=data, headers=headers, method='POST')
+                            with urllib.request.urlopen(request, timeout=600) as response:
+                                self.send_response(response.status)
+                                self.send_header('Content-Type', response.headers.get('Content-Type', 'text/event-stream'))
+                                self.end_headers()
+                                with (owner.output / f'response-{index:02d}.sse').open('wb') as evidence:
+                                    while chunk := response.read1(65536):
+                                        evidence.write(chunk); evidence.flush()
+                                        self.wfile.write(chunk); self.wfile.flush()
+                                rec.update(status='completed', http_status=response.status)
+                        else:
+                            # When opt-in transient retries are enabled, buffer the upstream SSE
+                            # body before forwarding headers and build a fresh POST Request per attempt.
+                            for attempt in range(max_retries + 1):
+                                try:
+                                    request = urllib.request.Request(owner.base_url + self.path, data=data, headers=dict(headers), method='POST')
+                                    with urllib.request.urlopen(request, timeout=600) as response:
+                                        status = response.status
+                                        ctype = response.headers.get('Content-Type', 'text/event-stream')
+                                        buf = response.read()
+                                    self.send_response(status)
+                                    self.send_header('Content-Type', ctype)
+                                    self.end_headers()
+                                    (owner.output / f'response-{index:02d}.sse').write_bytes(buf)
+                                    self.wfile.write(buf); self.wfile.flush()
+                                    rec.update(status='completed', http_status=status)
+                                    break
+                                except urllib.error.HTTPError as exc:
+                                    if exc.code in TRANSIENT_HTTP_CODES and attempt < max_retries:
+                                        exc.read()
+                                        time.sleep(random.uniform(retry_min_s, retry_max_s))
+                                        continue
+                                    raise
+                                except TRANSIENT_ERRORS:
+                                    if attempt < max_retries:
+                                        time.sleep(random.uniform(retry_min_s, retry_max_s))
+                                        continue
+                                    raise
                 except urllib.error.HTTPError as exc:
                     payload = exc.read()
                     # Error bodies can include request context; redact credentials defensively.
