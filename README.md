@@ -1,42 +1,37 @@
 # FlowBench
 
-Evaluate whether a model can design a **Humanize flow** that solves a fixed
-Harbor task. This repository includes the runner, 32 selected task packages,
-Dockerfiles and their build inputs, source revision locks, and setup commands.
-It does not include API keys, prior runs, container images, complete upstream
-benchmark repositories, or the full upstream documentation collections.
+> 📌 **北京大学 2026 秋季学期《机器学习》课程大作业**（Machine Learning, Peking University, 2026Fall）
 
-## Protocol
+[简体中文](README.md) | [English](README.en.md)
 
-1. An ordinary **Claude Code** session reads only the public task and Humanize
-   reference material, and produces `workflow.py`.
-2. The file is validated and sealed. Hidden tests and reference solutions are
-   unavailable to the planner.
-3. **Every task executes through `harbor run`**. The sealed flow uses the fixed
-   Humanize/DeepSeek Harness executor. Business tasks use Harbor agent and
-   environment plugins, public tool RPC, and a separate verifier environment.
-4. Report task success and provider usage/cost, including failed attempts.
+评估模型能否设计一个 **Humanize flow** 来解决某个固定的 Harbor 任务。本仓库包含运行器（runner）、精选的 32 个任务包、Dockerfile 及其构建输入、源码版本锁定以及安装命令。不包含 API 密钥、历史运行结果、容器镜像、完整的上游基准仓库或完整的上游文档集合。
 
-There is no benchmark-imposed model-call, cumulative token, elapsed execution
-time, or dollar budget. Provider limits, container resource isolation, and
-grader/tool-operation timeouts still apply. Flow-authored control logic is
-preserved. GPT planners require a Codex adapter and are explicitly rejected by
-this release rather than silently run under the wrong harness.
+## 协议
 
-## Requirements
+1. 一次普通的 **Claude Code** 会话仅读取公开的任务和 Humanize 参考资料，并产出
+   `workflow.py`。
+2. 该文件会被校验并封存。规划器（planner）无法获取隐藏测试和参考答案。
+3. **每个任务都通过 `harbor run` 执行**。封存后的 flow 使用固定的
+   Humanize/DeepSeek Harness 执行器。业务任务使用 Harbor 的 agent 与环境插件、
+   公开的工具 RPC，以及独立的 verifier 环境。
+4. 报告任务成功率以及供应商用量/成本，包括失败的尝试。
 
-- x86-64 Linux, Python **3.12**, Docker with Compose v2, Git.
-- Docker access for the invoking user. If using sudo, run the commands from a
-  root shell with the API variables you intend to provide; no docker-group
-  modification is required.
-- Node/npm and official Claude Code **2.1.218** for real flow generation.
-- Enough storage for the selected benchmarks: the three SaaS seed archives
-  alone total about 11 GB; complete preparation, image layers and Lean caches
-  require substantially more. You can build and run selected tasks first.
-- Internet access during installation/builds. Task agent containers have no
-  general internet access; inference and business tools use dedicated sockets.
+基准不设模型调用次数、累计 token、执行时长或美元预算上限。供应商自身的限制、
+容器资源隔离以及评分器/工具操作的超时依然生效。Flow 中编写的控制逻辑会被保留。
+GPT 规划器需要 Codex 适配器，本版本会显式拒绝，而不是在错误的 harness 下静默运行。
 
-## Install and make a first run without API keys
+## 环境要求
+
+- x86-64 Linux、Python **3.12**、带 Compose v2 的 Docker、Git。
+- 调用用户需具备 Docker 访问权限。如使用 sudo，请在你打算提供 API 变量的 root
+  shell 中运行这些命令；无需修改 docker 组。
+- 生成真实 flow 需要 Node/npm 以及官方 Claude Code **2.1.218**。
+- 为所选基准准备足够的存储空间：仅三个 SaaS 种子归档就约 11 GB；完整的准备
+  过程、镜像层和 Lean 缓存需要更多空间。可以先只构建并运行部分任务。
+- 安装/构建期间需要联网。任务 agent 容器没有通用互联网访问；推理和业务工具
+  使用专用 socket。
+
+## 无需 API 密钥的安装与首次运行
 
 ```bash
 git clone https://github.com/ZnShengPKU/FlowBench.git
@@ -50,49 +45,42 @@ make setup
   --task automationbench/finance-invoice_email_extract --output results/smoke
 ```
 
-The mock uses a fixed flow and synthetic model responses to test the **real
-Harbor/Humanize execution path**. A mock reward of zero is expected for many
-tasks and is not a model performance score. Infrastructure errors must be
-investigated, not counted as model failures.
+mock 使用固定的 flow 和合成的模型响应来测试**真实的 Harbor/Humanize 执行路径**。
+许多任务的 mock reward 为 0 是预期现象，并非模型性能得分。基础设施错误必须排查，
+不能计为模型失败。
 
-After installing Claude Code, add `--native-planner --claude-bin /path/to/claude.exe`
-to exercise the real Claude Code file-tool loop against a local mock model as
-well. This also makes no paid model calls.
+安装 Claude Code 后，还可以添加 `--native-planner --claude-bin /path/to/claude.exe`，
+配合本地 mock 模型跑通真实的 Claude Code 文件工具循环。这同样不会产生付费的模型调用。
 
-## Build all 32 tasks
+## 构建全部 32 个任务
 
 ```bash
 .venv/bin/python scripts/reproduce.py build
 ```
 
-If Docker's build bridge cannot reach package mirrors but the Linux host can,
-use `build --build-network host`. This changes only dependency installation
-during image construction; task execution still uses isolated networks.
+如果 Docker 的构建桥接网络无法访问软件包镜像，而 Linux 宿主机可以，请使用
+`build --build-network host`。这只会改变镜像构建期间的依赖安装，任务执行仍然
+使用隔离网络。
 
-Docker build contexts live under `tasks/<benchmark>/<task>/environment/`.
-Small source/build inputs and task-specific graders are checked in. The Go
-toolchain is copied from its versioned official Docker image. The upstream business
-engines are downloaded as SHA256-checked archives of the exact revisions in `sources/repos.lock.json`.
-Lean toolchains and Mathlib are fetched at the versions in
-`scripts/prepare_lean.py`. SaaS images are fetched from the revision and hashes
-in `sources/saas-selected-images.lock.json`. Some upstream task Dockerfiles
-depend on public registry images; the repository cannot serve those external
-registries during an outage.
+Docker 构建上下文位于 `tasks/<benchmark>/<task>/environment/`。小型源码/构建输入
+以及任务专用的评分器已纳入版本库。Go 工具链从对应版本的官方 Docker 镜像复制。
+上游业务引擎以经过 SHA256 校验的归档形式下载，版本精确锁定在
+`sources/repos.lock.json` 中。Lean 工具链和 Mathlib 按 `scripts/prepare_lean.py`
+中的版本获取。SaaS 镜像按 `sources/saas-selected-images.lock.json` 中的版本和哈希
+获取。部分上游任务的 Dockerfile 依赖公共镜像仓库；当外部仓库不可用时，本仓库
+无法代为提供这些镜像。
 
-If a pinned Frontier image has been imported with `docker load`, its original
-registry tag can be absent. The builder can recognize it using the root
-filesystem and execution-configuration fingerprints in
-`sources/image-content.lock.json`; it never treats a similarly named image as
-equivalent. If neither verified cache nor registry access is available, the
-build reports that task as failed instead of substituting another image.
+如果某个锁定的 Frontier 镜像已通过 `docker load` 导入，其原始 registry tag 可能
+不存在。构建器可以通过 `sources/image-content.lock.json` 中的根文件系统与执行配置
+指纹来识别它；它绝不会将名称相似的镜像视为等价。如果既没有经过校验的缓存，也
+无法访问 registry，构建会将对应任务报告为失败，而不是替换成其他镜像。
 
-Build output and local image identities are generated under `results/` and
-`experiments/`; neither is versioned. No hard-coded image ID from the original
-test machine is required for the runner image.
+构建产物和本地镜像标识生成在 `results/` 和 `experiments/` 下，两者都不纳入版本管理。
+runner 镜像不依赖原始测试机器上硬编码的任何镜像 ID。
 
-## Run the benchmark with a model
+## 使用模型运行基准
 
-Install the official Claude Code version, then locate its native binary:
+安装官方 Claude Code 版本，然后定位其原生二进制文件：
 
 ```bash
 npm install -g @anthropic-ai/claude-code@2.1.218
@@ -103,31 +91,27 @@ export DEEPSEEK_API_KEY='your-key'
   --model deepseek-flash --output results/deepseek-001 --workers 2
 ```
 
-All flows are generated first, then verified. `--stage generate` stops after
-sealing; `--stage verify` verifies previously sealed flows in the same output
-directory. Completed results are skipped; partial execution directories are
-never silently overwritten. To intentionally repeat a trial, use a new output
-directory and retain the old evidence.
+所有 flow 先生成，再进行验证。`--stage generate` 在封存后停止；`--stage verify`
+则在同一输出目录中验证之前已封存的 flow。已完成的会跳过；部分完成的执行目录
+不会被静默覆盖。如需有意重复一次试验，请使用新的输出目录并保留原有证据。
 
-For an OpenRouter **free** model, set `OPENROUTER_API_KEY`, its exact `:free`
-model ID, `--key-env OPENROUTER_API_KEY`, and
-`--base-url https://openrouter.ai/api`. Availability changes; a retired or
-rate-limited free endpoint is an infrastructure error. There is no automatic
-fallback to a paid model. The fixed downstream executor still uses the
-separate `DEEPSEEK_API_KEY` and can incur cost.
+对于 OpenRouter 的**免费**模型，请设置 `OPENROUTER_API_KEY`、其精确的 `:free`
+模型 ID、`--key-env OPENROUTER_API_KEY`，以及
+`--base-url https://openrouter.ai/api`。可用性会变化；已下线或限流的免费端点属于
+基础设施错误。不会自动回退到付费模型。固定的下游执行器仍然使用独立的
+`DEEPSEEK_API_KEY`，可能产生费用。
 
-Per-trial outputs include the planner trace, sealed flow and receipt, Harbor
-job and trial records, grader results, and provider usage ledgers. Actual cost
-is unknown unless supplied by the provider. Any estimates use the dated rate
-snapshot in the code and must not be presented as current invoices.
+每次试验的输出包括规划器 trace、封存后的 flow 与回执、Harbor job 与 trial 记录、
+评分器结果以及供应商用量台账。除非供应商提供，实际成本是未知的。任何估算都
+基于代码中带日期的费率快照，不得当作当期账单呈现。
 
-## Task distribution
+## 任务分布
 
-GitHub Actions runs source checks on pushes and pull requests. The separate
-**Build and Harbor mock smoke** workflow can be dispatched manually for a task;
-it needs no model API key and uploads the resulting build/test evidence.
+GitHub Actions 会在 push 和 pull request 时运行源码检查。单独的
+**Build and Harbor mock smoke** 工作流可以针对某个任务手动触发；它不需要模型 API
+密钥，并会上传构建/测试证据。
 
-| Benchmark | Tasks |
+| 基准 | 任务数 |
 |---|---:|
 | AutomationBench | 4 |
 | SaaS-Bench | 2 |
@@ -140,9 +124,7 @@ it needs no model API key and uploads the resulting build/test evidence.
 | Research Math | 3 |
 | Toolathlon | 3 |
 
-Selected public task instructions are included because the planner needs them.
-Full upstream repos and documentation are fetched or linked rather than
-republished. See [THIRD_PARTY.md](THIRD_PARTY.md) for provenance. This source
-distribution is not a claim that all 32 tasks have passed a fresh build on every
-platform: the supported target is x86-64 Linux, and external assets remain
-required.
+仓库中包含部分公开的任务说明，因为规划器需要它们。完整的上游仓库和文档通过
+获取或链接提供，而非重新发布。来源信息见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+本源码分发并不意味着全部 32 个任务都已在所有平台上通过一次全新构建：受支持的
+目标平台是 x86-64 Linux，且仍然需要外部资源。
