@@ -2,7 +2,7 @@
 
 > 📌 **Course project for Machine Learning, Peking University, 2026Fall**（北京大学 2026 秋季学期《机器学习》课程大作业）
 
-[English](README.md) | [简体中文](README.zh-CN.md) | 📄 [Paper PDF](docs/FlowBench_paper.pdf)
+[English](README.md) | [简体中文](README.zh-CN.md) | 📄 [Download paper (PDF)](https://raw.githubusercontent.com/ZnShengPKU/ZeroFlowBench/main/docs/FlowBench_paper.pdf)
 
 Evaluate whether a model can design a **Humanize flow** that solves a fixed
 Harbor task. This repository includes the runner, 32 selected task packages,
